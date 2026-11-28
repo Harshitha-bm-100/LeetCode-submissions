@@ -1,0 +1,38 @@
+class Solution:
+    def permuteUnique(self, nums: list[int]) -> list[list[int]]:
+        nums.sort()
+        output = []
+        path = []
+        n = len(nums)
+        visited = set()
+
+        def backtrack():
+            #base case
+            if len(path) == n:
+                output.append(path.copy())
+                return
+            
+            for i in range(n):
+                if i in visited:
+                    continue
+                
+                if i>0 and nums[i]==nums[i-1] and (i-1) not in visited:
+                    continue
+
+                path.append(nums[i])
+                visited.add(i)
+                #explore
+                backtrack()
+                #retract
+                path.pop()
+                visited.remove(i)
+        
+        backtrack()
+        return output
+
+
+
+            
+
+        
+       
