@@ -1,0 +1,21 @@
+class Solution:
+    def powerSet(self, s):
+        s = ''.join(sorted(s))
+        n = len(s)
+        path = []
+        output = []
+
+        def backtrack(start):
+            if path:
+                output.append(''.join(path.copy()))
+
+            for i in range(start, n):
+                path.append(s[i])
+                backtrack(i+1)
+                path.pop()
+        
+        backtrack(0)
+        return output
+
+obj = Solution()
+print(obj.powerSet('bca'))
