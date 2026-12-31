@@ -1,0 +1,21 @@
+import heapq
+class Solution:
+    def lastStoneWeight(self, stones: list[int]) -> int:
+        pq = []
+
+        for stone in stones:
+            heapq.heappush(pq, -stone)
+
+        while len(pq)>1:
+            first = -(heapq.heappop(pq))
+            second = -(heapq.heappop(pq))
+
+            if first == second:
+                continue
+            
+            heapq.heappush(pq, second-first)
+        
+        if pq:
+            return -pq[0]
+        else:
+            return 0
