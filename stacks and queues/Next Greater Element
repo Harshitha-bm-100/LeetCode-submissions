@@ -1,0 +1,18 @@
+class Solution:
+    def nextLargerElement(self, arr):
+        # code here
+        # monotonically decreasing stack
+        
+        res = [-1]*len(arr)
+        stack = []
+        
+        for i in range(len(arr)):
+            while stack and arr[i] > arr[stack[-1]]:
+                idx = stack.pop()
+                res[idx] = arr[i]
+            
+            stack.append(i)
+            
+        return res
+        
+        
