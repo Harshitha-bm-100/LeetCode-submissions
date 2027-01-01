@@ -1,0 +1,26 @@
+class Solution:
+    def largestRectangleArea(self, heights: list[int]) -> int:
+        n = len(heights)
+        right = [n]*n
+        left = [-1]*n
+        stack = []
+
+        for i in range(n):
+            while stack and heights[i] < heights[stack[-1]]:
+                idx = stack.pop()
+                right[idx] = i
+            stack.append(i)
+
+        stack = []
+        for j in reversed(range(n)):
+            while stack and heights[j] < heights[stack[-1]]:
+                idx = stack.pop()
+                left[idx] = j
+            stack.append(j)
+        
+        maxArea = 0
+
+        for k in range(n):
+            maxArea = max(maxArea, heights[k]*(right[k]-(left[k]+1)))
+        
+        return maxArea
