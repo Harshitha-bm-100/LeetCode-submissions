@@ -1,0 +1,25 @@
+class Solution:
+    def removeDuplicateLetters(self, s: str) -> str:
+        d = {}
+        for ch in s:
+            if ch not in d:
+                d[ch] = 0
+            d[ch] += 1
+        
+        stack = []
+        seen = set()
+        #next smaller element
+        output = ""
+        for i, ch in enumerate(s):
+            d[ch] -= 1
+
+            if ch in seen:
+                continue
+            while stack and ch < stack[-1] and d[stack[-1]] > 0:
+                seen.remove(stack.pop())
+            
+            
+            stack.append(ch)
+            seen.add(ch)
+
+        return "".join(stack)
